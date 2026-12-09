@@ -64,8 +64,11 @@ function App() {
   }
 
   function undoMove() {
-    const next = new Chess(game.fen());
-    next.undo();
+    const previousMoves = game.history({ verbose: true }).slice(0, -1);
+    const next = new Chess();
+    for (const move of previousMoves) {
+      next.move({ from: move.from, to: move.to, promotion: move.promotion });
+    }
     setGame(next);
     setSelected(null);
     setMoves([]);
